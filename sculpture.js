@@ -19,10 +19,10 @@
   const pixels = new Uint32Array(frame.data.buffer);
   const ink = new Uint32Array(4096);
 
-  // Accumulate translucent layers before mapping the density to cobalt ink.
+  // Keep overlapping strands blue even at the densest crossings.
   for (let i = 0; i < ink.length; i++) {
-    const shade = rate => Math.round(255 * Math.exp(-rate * i / 256));
-    ink[i] = 0xff000000 | shade(.092) << 16 | shade(1.54) << 8 | shade(3.3);
+    const shade = (rate, floor) => Math.round(floor + (255 - floor) * Math.exp(-rate * i / 256));
+    ink[i] = 0xff000000 | shade(.29, 195) << 16 | shade(1.65, 54) << 8 | shade(3.4, 27);
   }
 
   // Closed strands have a continuous profile around each current.
@@ -34,7 +34,7 @@
       const phase = tau * i / count;
       fibres[i*3] = cos(phase);
       fibres[i*3+1] = sin(phase);
-      fibres[i*3+2] = (.16 + 1.6 * cos(phase * 3) ** 8) * (1 + .31*cos(phase * 24));
+      fibres[i*3+2] = (.16 + 1.24 * cos(phase * 3) ** 10) * (1 + .31*cos(phase * 24));
     }
     return { fibres, samples, travel, roll, inner };
   }
@@ -69,7 +69,7 @@
     section.rb = b*ca - a*sa;
     section.za = c*ca + d*sa;
     section.zb = d*ca - c*sa;
-    section.light = (layer.inner ? .73 : .98) * (1 + .27*cos(4*t - 2*layer.roll*time));
+    section.light = (layer.inner ? .49 : .88) * (1 + .27*cos(4*t - 2*layer.roll*time));
 
     // Rotate the radial and vertical axes once for all points in this section.
     const x = cos(2*t), y = sin(2*t);
