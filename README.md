@@ -8,10 +8,10 @@ Welcome to the repository for my personal portfolio website! This project showca
 
 ## 🚀 Features
 
-*   **Modern, Responsive UI:** A clean, glassmorphism-inspired design with smooth animations and dynamic gradients.
+*   **Modern, Responsive UI:** A responsive profile with local typography, section navigation, and keyboard-accessible controls.
 *   **Professional Timeline:** Highlights over 8 years of my experience in Data Science, AI/ML, and Analytics across various industries.
 *   **Vanya AI Assistant:** A truly interactive, empathetic AI integrated directly into the UI, capable of answering questions about my background, hobbies, and contact info in real-time.
-*   **Dynamic Backgrounds:** Aesthetic, animated background styles that create an engaging user experience.
+*   **Interactive artwork:** A 3D trefoil rendered with particles on Canvas. It responds to pointer movement and supports pause and reduced motion.
 
 ---
 
@@ -21,13 +21,13 @@ Instead of a generic "Contact Me" form or simple rule-based chatbot, this portfo
 
 ### Chatbot Architecture
 
-The chat feature is split into two secure layers to protect API keys while remaining serverless and highly performant:
+The frontend connects to a separately deployed Cloudflare Worker for chat and logging.
 
 1.  **Frontend (GitHub Pages):** 
     *   Vanilla JavaScript (`script.js`) handles the UI state, typing indicators, and parses **Server-Sent Events (SSE)**.
-    *   Tokens are streamed into the chat bubble in real-time with a blinking CSS cursor.
+    *   Replies stream into the conversation as they arrive. Failed requests keep the question available for retry.
 2.  **Backend Proxy (Cloudflare Workers):**
-    *   A secure serverless proxy located in the `chat-proxy` folder intercepts frontend requests.
+    *   A separately deployed serverless proxy handles frontend requests.
     *   It securely injects my strict **System Prompt** (which dictates Vanya's warm, spiritual personality and my full CV facts).
     *   It authenticates with the **NVIDIA NIM API** using encrypted Cloudflare Secrets.
     *   It routes the request to the `qwen/qwen3.5-122b-a10b` model (configurable via CLI).
@@ -39,10 +39,10 @@ The chat feature is split into two secure layers to protect API keys while remai
 ## 🛠️ Built With
 
 **Frontend:**
-*   HTML5 / CSS3 (Vanilla, CSS Variables, Glassmorphism techniques)
+*   HTML5, Canvas 2D and CSS
 *   JavaScript (ES6+, Fetch API, Event Streams)
-*   DiceBear API (Dynamic Avatars)
-*   FontAwesome (Icons)
+*   Local Vanya avatars and inline SVG icons
+*   Geist variable font (SIL Open Font License, bundled in `assets/`)
 
 **Backend / AI:**
 *   **Cloudflare Workers** (Serverless Proxy Backend)
@@ -71,7 +71,9 @@ When I'm not coding or building AI agents, you'll find me:
 ├── index.html           # Main portfolio HTML structure
 ├── styles.css           # UI styling and animations
 ├── script.js            # Frontend logic and chat streaming implementation
-└── chat-proxy/          # (Separate deployment) Cloudflare Worker proxy code
+├── sculpture.js         # Interactive 3D particle rendering
+├── assets/              # Geist font, license and favicon
+└── vanya_avatar*.png    # Assistant portraits
 ```
 
 ## ⚙️ Local Development Quickstart

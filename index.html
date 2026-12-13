@@ -1,1342 +1,210 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Rohit Saroj — Sr. Data Scientist</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Barlow:ital,wght@0,300;0,400;0,600;1,300&family=Bebas+Neue&family=JetBrains+Mono:wght@300;400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-<style>
-*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-:root{
-  --black:#080808;--white:#f2f0eb;--lime:#c8f400;--red:#e63228;--grey:#5a5955;
-  --fd:'Bebas Neue',sans-serif;
-  --fb:'Barlow',sans-serif;
-  --fm:'JetBrains Mono',monospace;
-}
-html{height:100%}
-body{background:var(--black);color:var(--white);font-family:var(--fb);font-weight:300;overflow-x:hidden;cursor:none}
-
-/* CURSOR */
-#cd{position:fixed;width:8px;height:8px;background:var(--lime);border-radius:50%;pointer-events:none;z-index:99999;transform:translate(-50%,-50%);transition:width .2s,height .2s,background .2s,border-radius .2s;mix-blend-mode:difference}
-
-/* LOADER */
-#loader{position:fixed;inset:0;z-index:9999;background:#080808;overflow:hidden}
-#gd-canvas{position:absolute;inset:0;width:100%;height:100%}
-.ld-ui{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding-bottom:9vh;pointer-events:none}
-.ln{font-family:var(--fm);font-weight:400;font-size:clamp(18px,3vw,32px);letter-spacing:.28em;text-transform:uppercase;color:var(--white);overflow:hidden;margin-bottom:28px}
-.ln span{display:block}
-.lbw{width:min(320px,70vw);height:1px;background:rgba(255,255,255,.1);position:relative}
-.lb{height:100%;width:0;background:var(--lime);transition:width .08s linear;box-shadow:0 0 8px var(--lime)}
-.ld-stats{display:flex;gap:32px;margin-top:18px}
-.ld-stat{display:flex;flex-direction:column;align-items:center;gap:4px}
-.ld-stat-val{font-family:var(--fm);font-size:14px;font-weight:400;color:var(--white);letter-spacing:.08em}
-.ld-stat-lbl{font-family:var(--fm);font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.28)}
-.lp{font-family:var(--fm);font-size:11px;letter-spacing:.2em;color:rgba(255,255,255,.35);margin-top:14px}
-
-/* NAV */
-nav{position:relative;z-index:10;display:flex;align-items:center;justify-content:space-between;padding:0 4vw;height:60px;mix-blend-mode:difference}
-.nl{font-family:var(--fm);font-size:12px;letter-spacing:.1em;color:var(--white)}
-.nls{display:flex;gap:36px}
-.nls a{font-family:var(--fm);font-size:11px;letter-spacing:.15em;text-transform:uppercase;color:rgba(242,240,235,.5);text-decoration:none;cursor:none;transition:color .2s}
-.nls a:hover{color:var(--white)}
-
-/* HERO */
-#hero{height:100vh;display:flex;flex-direction:column;justify-content:flex-end;padding:0 4vw 6vh;position:relative;overflow:hidden}
-.hbg{position:absolute;right:-1vw;top:50%;transform:translateY(-50%);font-family:var(--fd);font-size:clamp(260px,38vw,560px);line-height:1;color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.035);pointer-events:none;user-select:none;will-change:transform}
-.hey{font-family:var(--fm);font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--lime);margin-bottom:22px;overflow:hidden}
-.hey span{display:block}
-
-/* Hero name — Barlow 600, same as LET'S WORK TOGETHER */
-.ht{line-height:.9;overflow:hidden}
-.htl{overflow:hidden}
-.htl span{display:block;font-family:var(--fb);font-weight:600;font-size:clamp(70px,14vw,188px);letter-spacing:-.02em;text-transform:uppercase;will-change:transform;color:var(--white)}
-.htl:nth-child(2) span{color:transparent;-webkit-text-stroke:2px var(--white)}
-
-.h-role{display:flex;align-items:baseline;flex-wrap:wrap;gap:10px;margin-top:18px;margin-bottom:4px;opacity:0}
-.h-role-title{font-family:var(--fb);font-weight:600;font-size:clamp(15px,2vw,22px);letter-spacing:-.01em;text-transform:uppercase;color:var(--white)}
-.h-role-sep{font-family:var(--fm);font-size:12px;color:rgba(200,244,0,.5)}
-.h-role-tag{font-family:var(--fm);font-size:clamp(10px,1.1vw,12px);letter-spacing:.14em;text-transform:uppercase;color:rgba(242,240,235,.4)}
-.hbot{display:flex;justify-content:space-between;align-items:flex-end;margin-top:16px}
-.hdesc{font-size:clamp(13px,1.4vw,16px);color:rgba(242,240,235,.5);max-width:340px;line-height:1.65}
-.hdesc em{color:var(--white);font-style:normal}
-.hcta{display:flex;align-items:center;gap:12px;font-family:var(--fm);font-size:11px;letter-spacing:.15em;text-transform:uppercase;color:var(--lime);text-decoration:none;cursor:none}
-.hcta-a{width:36px;height:36px;border-radius:50%;border:1px solid var(--lime);display:flex;align-items:center;justify-content:center;font-size:16px;transition:background .25s,transform .25s}
-.hcta:hover .hcta-a{background:var(--lime);color:var(--black);transform:rotate(45deg)}
-.hsc{position:absolute;right:4vw;top:50%;transform:translateY(-50%) rotate(90deg);font-family:var(--fm);font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.2);display:flex;align-items:center;gap:12px}
-.hscl{width:40px;height:1px;background:rgba(255,255,255,.2);transform-origin:left}
-
-/* MARQUEE */
-.mstrip{overflow:hidden;white-space:nowrap;padding:11px 0}
-.mstrip.lime{background:var(--lime)}
-.mstrip.dark{background:var(--black);border-top:1px solid rgba(255,255,255,.06)}
-.mtrack{display:inline-flex;animation:ticker 20s linear infinite}
-.mtrack.rev{animation-direction:reverse}
-.mi{font-family:var(--fd);font-size:clamp(17px,2.2vw,26px);padding:0 30px;display:inline-flex;align-items:center;gap:30px}
-.lime .mi{color:var(--black)}.dark .mi{color:var(--white)}
-.mi::after{content:'✦';font-size:.55em;opacity:.4}
-@keyframes ticker{from{transform:translateX(0)}to{transform:translateX(-50%)}}
-
-/* ABOUT */
-#about{min-height:100vh;padding:120px 4vw;display:grid;grid-template-columns:1fr 1.4fr;gap:80px;align-items:center;border-bottom:1px solid rgba(255,255,255,.06)}
-.albl{font-family:var(--fm);font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:rgba(255,255,255,.3);margin-bottom:28px}
-.abt{font-family:var(--fd);font-size:clamp(56px,8.5vw,108px);line-height:.88;letter-spacing:-.01em;will-change:transform}
-.abt .ac{color:var(--lime)}
-.abt .ol{color:transparent;-webkit-text-stroke:1.5px var(--white)}
-.asts{display:flex;gap:36px;margin-top:52px;flex-wrap:wrap}
-.sb{border-top:1px solid rgba(255,255,255,.12);padding-top:14px;min-width:90px}
-.sn{font-family:var(--fd);font-size:clamp(34px,5vw,58px);line-height:1}
-.sn sup{font-size:.45em}
-.sl{font-family:var(--fm);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--grey);margin-top:4px}
-.abody{font-size:clamp(15px,1.7vw,19px);line-height:1.7;color:rgba(242,240,235,.6)}
-.abody p+p{margin-top:20px}
-.abody strong{color:var(--white);font-weight:400}
-.abody .hi{color:var(--lime)}
-
-/* EXPERIENCE */
-#exps{overflow:hidden}
-.exstk{height:100vh;display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:60px;overflow:hidden}
-.exhd{padding:0 4vw;display:flex;align-items:baseline;justify-content:space-between;margin-bottom:40px}
-.exhd h2{font-family:var(--fd);font-size:clamp(48px,9vw,118px);line-height:1}
-.exhdm{font-family:var(--fm);font-size:11px;color:var(--grey);letter-spacing:.12em}
-.extwrap{overflow:hidden}
-.ext{display:flex;gap:20px;padding:0 4vw;width:max-content;will-change:transform}
-.exc{width:clamp(280px,34vw,460px);flex-shrink:0;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);border-radius:4px;padding:34px;display:flex;flex-direction:column;transition:border-color .3s,background .3s;cursor:none}
-.exc:hover{border-color:rgba(200,244,0,.25);background:rgba(200,244,0,.03)}
-.ecn{font-family:var(--fm);font-size:11px;color:var(--grey);letter-spacing:.1em;margin-bottom:22px}
-.ecr{font-family:var(--fd);font-size:clamp(22px,2.8vw,36px);line-height:1;color:var(--white);margin-bottom:8px}
-.ecc{font-family:var(--fm);font-size:12px;color:var(--lime);letter-spacing:.06em;margin-bottom:6px}
-.ecp{font-size:13px;color:var(--grey);margin-bottom:22px}
-.ecb{font-size:14px;color:rgba(242,240,235,.55);line-height:1.6;flex:1}
-.ect{display:flex;flex-wrap:wrap;gap:6px;margin-top:22px}
-.ect span{font-family:var(--fm);font-size:9px;letter-spacing:.1em;text-transform:uppercase;padding:4px 10px;border-radius:2px;background:rgba(255,255,255,.06);color:rgba(242,240,235,.45)}
-
-/* SKILLS */
-#skills{padding:120px 4vw;border-top:1px solid rgba(255,255,255,.06);border-bottom:1px solid rgba(255,255,255,.06)}
-.skh{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:80px}
-.skh h2{font-family:var(--fd);font-size:clamp(48px,9vw,118px);line-height:1;clip-path:inset(0 100% 0 0)}
-.skhs{font-family:var(--fm);font-size:11px;color:var(--grey);max-width:200px;text-align:right;line-height:1.7;letter-spacing:.06em}
-.skst{font-size:clamp(20px,3.2vw,42px);font-weight:300;line-height:1.35;max-width:860px;margin:0 auto 100px}
-.word{display:inline-block;color:rgba(255,255,255,.1);margin-right:.28em;transition:color .08s}
-.word.lit{color:var(--white)}
-.skgrid{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid rgba(255,255,255,.07)}
-.skcol{padding:36px 28px;border-right:1px solid rgba(255,255,255,.07);border-bottom:1px solid rgba(255,255,255,.07)}
-.skcol:last-child{border-right:none}
-.skcl{font-family:var(--fm);font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--lime);opacity:.8;margin-bottom:22px}
-.skil{display:flex;justify-content:space-between;align-items:baseline;padding:10px 0;border-bottom:1px solid rgba(255,255,255,.05);cursor:none}
-.skil:last-child{border-bottom:none}
-.skil:hover .skt{color:var(--lime);transform:translateX(6px)}
-.skt{font-size:clamp(13px,1.4vw,16px);color:rgba(242,240,235,.75);transition:color .2s,transform .2s}
-.skd{width:4px;height:4px;border-radius:50%;background:rgba(255,255,255,.18)}
-
-/* EDUCATION */
-#education{padding:120px 4vw;display:grid;grid-template-columns:1fr 1fr;gap:80px;border-bottom:1px solid rgba(255,255,255,.06)}
-.edtit{font-family:var(--fd);font-size:clamp(32px,4.5vw,72px);line-height:1;letter-spacing:-.01em;margin-bottom:50px;white-space:nowrap}
-.edtit .gh{color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.22)}
-.edi{padding:26px 0;border-top:1px solid rgba(255,255,255,.07)}
-.edy{font-family:var(--fm);font-size:11px;color:var(--grey);letter-spacing:.12em;margin-bottom:10px}
-.edd{font-size:clamp(14px,1.7vw,19px);font-weight:400;color:var(--white);margin-bottom:4px}
-.edin{font-size:13px;color:var(--grey)}
-.ci{display:flex;align-items:flex-start;gap:18px;padding:20px 0;border-top:1px solid rgba(255,255,255,.07);cursor:none;transition:padding-left .2s}
-.ci:hover{padding-left:10px}
-.ci:hover .cin{color:var(--lime)}
-.cin{font-family:var(--fm);font-size:11px;color:var(--grey);letter-spacing:.08em;min-width:26px;transition:color .2s}
-.cnt{font-size:clamp(14px,1.5vw,17px);color:rgba(242,240,235,.8);margin-bottom:3px}
-.cor{font-family:var(--fm);font-size:11px;color:var(--grey)}
-
-/* CONTACT */
-#contact{padding:120px 4vw 100px;display:flex;flex-direction:column;gap:0}
-.clab{font-family:var(--fm);font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:rgba(255,255,255,.3);margin-bottom:20px}
-/* Contact title = Barlow 600, matches hero name exactly */
-.ctit{font-family:var(--fb);font-weight:600;text-transform:uppercase;font-size:clamp(64px,13vw,172px);line-height:.88;letter-spacing:-.02em;margin-bottom:80px;overflow:hidden}
-.ctit-line{overflow:hidden;display:block}
-.ctit .c-word{display:block;color:var(--white);transition:color .25s;transform:translateY(110%);cursor:default}
-.ctit .c-word:hover{color:var(--lime)}
-.ctit .ghl{color:transparent;-webkit-text-stroke:2px rgba(255,255,255,.3)}
-.ctit .ghl:hover{-webkit-text-stroke-color:var(--lime)}
-.cbot{display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:40px;padding-top:60px;border-top:1px solid rgba(255,255,255,.07)}
-.clbl{font-family:var(--fm);font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--grey);margin-bottom:14px}
-.clnk{display:flex;align-items:center;gap:14px;padding:14px 0;border-bottom:1px solid rgba(255,255,255,.06);text-decoration:none;cursor:none}
-.clnk:first-of-type{border-top:1px solid rgba(255,255,255,.06)}
-.clnkn{font-size:clamp(14px,1.7vw,19px);color:rgba(242,240,235,.65);transition:color .2s}
-.clnk:hover .clnkn{color:var(--lime)}
-.clnka{font-size:13px;color:var(--grey);opacity:0;transform:translateX(-8px);transition:opacity .2s,transform .2s,color .2s}
-.clnk:hover .clnka{opacity:1;transform:translate(4px,-4px);color:var(--lime)}
-.fsig{font-family:var(--fm);font-size:11px;color:rgba(255,255,255,.2);line-height:2;text-align:right}
-
-@keyframes blink{0%,100%{opacity:1}50%{opacity:0}}
-
-/* NOISE */
-body::after{content:'';position:fixed;inset:0;z-index:9990;pointer-events:none;opacity:.03;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");background-size:180px}
-
-@media(max-width:900px){.skgrid{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:768px){
-  #about,#education{grid-template-columns:1fr;gap:48px}
-  .nls{display:none}
-  .htl span{font-size:clamp(60px,18vw,120px)}
-  .ctit{font-size:clamp(50px,15vw,130px)}
-  .cbot{flex-direction:column;align-items:flex-start}
-  .fsig{text-align:left}
-  #cd{display:none !important}
-}
-
-/* ─── CHATBOT WIDGET (INVERTED HIGH-CONTRAST) ─────────────── */
-.chatbot-container { position: fixed; bottom: 30px; right: 30px; z-index: 1000; font-family: var(--fb); }
-.chat-button { width: 88px; height: 88px; border-radius: 50%; background: var(--lime); border: none; cursor: none; box-shadow: 0 8px 24px rgba(200, 244, 0, 0.25); display: flex; align-items: center; justify-content: center; overflow: hidden; transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s; animation: pulseGlow 2s infinite; }
-.chat-button:hover { transform: scale(1.08) translateY(-4px); box-shadow: 0 12px 32px rgba(200, 244, 0, 0.4); }
-.chat-button img { width: 100%; height: 100%; object-fit: cover; }
-@keyframes pulseGlow { 0% { box-shadow: 0 0 0 0 rgba(200, 244, 0, 0.4); } 70% { box-shadow: 0 0 0 15px rgba(200, 244, 0, 0); } 100% { box-shadow: 0 0 0 0 rgba(200, 244, 0, 0); } }
-
-.chat-window { position: absolute; bottom: 84px; right: 0; width: 360px; height: 520px; max-height: 72vh; background: #151515; border: 1px solid rgba(200, 244, 0, 0.18); border-radius: 16px; display: flex; flex-direction: column; opacity: 0; pointer-events: none; transform: translateY(20px) scale(0.95); transition: opacity 0.4s cubic-bezier(0.16, 1, 0.3, 1), transform 0.4s cubic-bezier(0.16, 1, 0.3, 1); box-shadow: 0 24px 64px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(200,244,0,0.06); overflow: hidden; transform-origin: bottom right; }
-.chat-window.active { opacity: 1; pointer-events: auto; transform: translateY(0) scale(1); }
-.chat-header { padding: 16px 20px; background: #1e1e1e; border-bottom: 1px solid rgba(255,255,255,0.07); display: flex; justify-content: space-between; align-items: center; }
-.chat-header-content { display: flex; align-items: center; gap: 12px; }
-.chat-header img { width: 68px; height: 68px; border-radius: 50%; object-fit: cover; border: 2px solid var(--lime); }
-.chat-header h4 { margin: 0; color: var(--white); font-size: 16px; font-weight: 600; letter-spacing: 0.02em; }
-.chat-status { font-family: var(--fm); font-size: 10px; color: rgba(255,255,255,0.4); letter-spacing: 0.1em; text-transform: uppercase; display: flex; align-items: center; gap: 6px; }
-.chat-status::before { content: ''; display: block; width: 6px; height: 6px; background: var(--lime); border-radius: 50%; box-shadow: 0 0 8px var(--lime); }
-.chat-close { background: none; border: none; font-size: 18px; color: rgba(255,255,255,0.4); cursor: none; transition: color 0.2s, background 0.2s, transform 0.2s; display: flex; align-items: center; justify-content: center; width: 32px; height: 32px; border-radius: 50%; }
-.chat-close:hover { color: var(--white); background: rgba(255,255,255,0.08); transform: rotate(90deg); }
-
-.chat-messages { flex: 1; padding: 20px; overflow-y: auto; display: flex; flex-direction: column; gap: 14px; scroll-behavior: smooth; background: #151515; }
-.chat-messages::-webkit-scrollbar { width: 4px; }
-.chat-messages::-webkit-scrollbar-track { background: transparent; }
-.chat-messages::-webkit-scrollbar-thumb { background: rgba(200,244,0,0.2); border-radius: 10px; }
-.bot-message, .user-message { display: flex; flex-direction: column; max-width: 83%; animation: messageSlide 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards; opacity: 0; transform: translateY(10px); }
-.bot-message { align-self: flex-start; }
-.user-message { align-self: flex-end; }
-@keyframes messageSlide { to { opacity: 1; transform: translateY(0); } }
-.message-content { padding: 11px 15px; border-radius: 14px; font-size: 14px; line-height: 1.55; word-wrap: break-word; }
-.bot-message .message-content { background: #252525; border: 1px solid rgba(255,255,255,0.07); border-bottom-left-radius: 4px; color: rgba(242,240,235,0.88); }
-.bot-message .message-content a { color: var(--lime); text-decoration: none; border-bottom: 1px dashed rgba(200, 244, 0, 0.35); transition: border-color 0.2s; cursor: none; }
-.bot-message .message-content a:hover { border-color: var(--lime); }
-.user-message .message-content { background: var(--lime); color: var(--black); border-bottom-right-radius: 4px; font-weight: 500; }
-.message-content.streaming { border-left: 2px solid var(--lime); }
-
-.typing-indicator span { display: inline-block; width: 6px; height: 6px; background: rgba(255,255,255,0.3); border-radius: 50%; margin-right: 4px; animation: typing 1.4s infinite ease-in-out both; }
-.typing-indicator span:nth-child(1) { animation-delay: -0.32s; }
-.typing-indicator span:nth-child(2) { animation-delay: -0.16s; }
-@keyframes typing { 0%, 80%, 100% { transform: scale(0); opacity: 0.5; } 40% { transform: scale(1); opacity: 1; background: var(--lime); } }
-
-.chat-input-container { padding: 14px 18px; background: #1e1e1e; border-top: 1px solid rgba(255,255,255,0.07); display: flex; gap: 10px; align-items: center; }
-.chat-input-container input { flex: 1; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1); border-radius: 20px; padding: 11px 16px; font-family: var(--fb); font-size: 14px; color: var(--white); transition: border-color 0.2s, background 0.2s; outline: none; cursor: text; }
-.chat-input-container input:focus { border-color: rgba(200,244,0,0.4); background: rgba(255,255,255,0.08); }
-.chat-input-container input::placeholder { color: rgba(255,255,255,0.28); }
-#chatSend { width: 38px; height: 38px; border-radius: 50%; background: var(--lime); border: none; color: var(--black); display: flex; justify-content: center; align-items: center; cursor: none; transition: transform 0.2s, opacity 0.2s; flex-shrink: 0; }
-#chatSend:hover:not(:disabled) { transform: scale(1.08); opacity: 0.85; }
-#chatSend:disabled { opacity: 0.35; cursor: default; }
-
-@media (max-width: 480px) {
-    .chatbot-container { bottom: 16px; right: 16px; }
-    .chat-window { position: fixed; bottom: 0; right: 0; left: 0; top: 0; width: 100%; height: 100%; max-height: 100%; border-radius: 0; border: none; transform-origin: bottom center; }
-    .chat-window.active { transform: translateY(0) scale(1); }
-    .chat-window.active ~ .chat-button { display: none; }
-}
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content">
+  <title>Rohit Saroj — Senior Data Scientist</title>
+  <meta name="description" content="Rohit Saroj is a senior data scientist in Gurgaon, India, building AI agents, retrieval systems and forecasting models for healthcare and clean energy.">
+  <link rel="icon" href="assets/rs.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/geist.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="script.js"></script>
+  <script defer src="sculpture.js"></script>
 </head>
-<body>
+<body id="top">
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></symbol>
+    <symbol id="down" viewBox="0 0 24 24"><path d="M12 3v17m-7-7 7 7 7-7"/></symbol>
+    <symbol id="spark" viewBox="0 0 24 24">
+      <path fill="currentColor" stroke="none" d="M9.4 3c1.6 7.1 2.7 8.3 9.2 10-6.5 1.6-7.6 2.9-9.2 10C7.9 16 6.7 14.5.3 13 6.8 11.3 8 10.1 9.4 3ZM19 0c.6 3.7 1.4 4.5 5 5.2-3.6.7-4.4 1.5-5 5.2-.7-3.7-1.5-4.5-5-5.2C17.5 4.5 18.3 3.7 19 0Z"/>
+    </symbol>
+    <symbol id="mail" viewBox="0 0 24 24"><rect x="2" y="4.5" width="20" height="15" rx="2.5"/><path d="m3 6 9 7 9-7"/></symbol>
+    <symbol id="linkedin" viewBox="0 0 24 24">
+      <path fill="currentColor" stroke="none" fill-rule="evenodd" d="M3.7 1.5h16.6a2.2 2.2 0 0 1 2.2 2.2v16.6a2.2 2.2 0 0 1-2.2 2.2H3.7a2.2 2.2 0 0 1-2.2-2.2V3.7a2.2 2.2 0 0 1 2.2-2.2ZM5 9h3v10H5zm1.5-5a1.8 1.8 0 1 0 0 3.6 1.8 1.8 0 1 0 0-3.6ZM10 9h3v1.4c.6-1 1.6-1.7 3.2-1.7 3.2 0 3.8 2 3.8 4.8V19h-3.1v-5c0-1.2 0-2.6-1.7-2.6s-2 1.3-2 2.6v5H10z"/>
+    </symbol>
+    <symbol id="medium" viewBox="0 0 28 24"><g fill="currentColor" stroke="none"><ellipse cx="8" cy="12" rx="8" ry="8.3"/><ellipse cx="21" cy="12" rx="4" ry="7.8"/><ellipse cx="27" cy="12" rx="1" ry="7"/></g></symbol>
+  </svg>
 
-<div id="cd"></div>
-
-<div id="loader">
-  <canvas id="gd-canvas"></canvas>
-  <div class="ld-ui">
-    <div class="ln"><span id="lns">CONVERGING<span id="lns-cursor" style="color:var(--lime);animation:blink .7s step-end infinite">_</span></span></div>
-    <div class="lbw"><div class="lb" id="lb"></div></div>
-    <div class="ld-stats">
-      <div class="ld-stat"><span class="ld-stat-val" id="ld-iter">000</span><span class="ld-stat-lbl">Iteration</span></div>
-      <div class="ld-stat"><span class="ld-stat-val" id="ld-loss" style="color:var(--lime)">—</span><span class="ld-stat-lbl">Loss</span></div>
-      <div class="ld-stat"><span class="ld-stat-val" id="ld-lr">0.100</span><span class="ld-stat-lbl">Learn Rate</span></div>
-      <div class="ld-stat"><span class="ld-stat-val" id="ld-phase">INIT</span><span class="ld-stat-lbl">Phase</span></div>
+  <a href="#about" class="skip">Skip to profile</a>
+  <header>
+    <div class="wrap bar">
+      <a class="brand" href="#top" aria-label="Rohit Saroj, home">RS<span>.</span></a>
+      <nav id="nav" aria-label="Profile">
+        <a href="#about">About</a>
+        <a href="#exps">Experience</a>
+        <a href="#skills">Skills</a>
+        <a href="#education">Education</a>
+      </nav>
+      <button id="chatButton" class="button ask" data-chat aria-haspopup="dialog" aria-label="Ask Vanya" hidden>
+        <svg><use href="#spark"/></svg><span>Ask Vanya</span>
+      </button>
+      <a href="#contact" class="button talk">Let’s talk <svg><use href="#arrow"/></svg></a>
+      <button id="menu" aria-label="Menu" aria-controls="nav" aria-expanded="false"><span></span><span></span></button>
     </div>
-    <div class="lp" id="lp">0%</div>
-  </div>
-</div>
+  </header>
 
-<nav id="mnav" style="opacity:0">
-  <div class="nl">RS — Data Scientist</div>
-  <div class="nls">
-    <a href="#about">About</a>
-    <a href="#exps">Work</a>
-    <a href="#skills">Skills</a>
-    <a href="#contact">Contact</a>
-  </div>
-</nav>
+  <main>
+    <section id="hero" aria-labelledby="name">
+      <div class="wrap hero-layout">
+        <div class="intro">
+          <p class="eyebrow">Senior Data Scientist</p>
+          <h1 id="name">Rohit Saroj<span>.</span></h1>
+          <p class="summary">I build AI agents and machine learning systems for healthcare and clean energy.</p>
+          <div class="actions">
+            <a class="button primary" href="#exps">View experience <svg><use href="#down"/></svg></a>
+            <button class="button ask" data-chat aria-haspopup="dialog"><svg><use href="#spark"/></svg>Ask Vanya</button>
+          </div>
+        </div>
+        <div class="art" aria-hidden="true">
+          <canvas id="knot" width="850" height="850"></canvas>
+          <i></i><i></i><i></i><i></i>
+        </div>
+        <div class="hero-base">
+          <div class="connections">
+            <a href="https://www.linkedin.com/in/rohitsaroj/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg><use href="#linkedin"/></svg></a>
+            <a href="https://medium.com/@yash7" target="_blank" rel="noopener" aria-label="Medium"><svg><use href="#medium"/></svg></a>
+            <a href="mailto:rohitsaroj29@gmail.com" aria-label="Email Rohit"><svg><use href="#mail"/></svg></a>
+            <span class="location"><svg viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="2.7"/></svg>Gurgaon, India</span>
+          </div>
+          <div class="caption">
+            <span>Fig. 01</span> Trefoil knot
+            <button id="motion" aria-label="Pause animation" title="Pause animation">
+              <svg viewBox="0 0 24 24"><path d="M8 5v14m8-14v14"/><path d="m7 5 11 7-11 7Z"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
 
-<section id="hero">
-  <canvas id="nn-canvas" style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0;opacity:0;transition:opacity 1.8s ease"></canvas>
-  <div class="hbg" id="hbg">S</div>
-  <h1 class="ht">
-    <div class="htl"><span id="hl1">ROHIT</span></div>
-    <div class="htl"><span id="hl2">SAROJ</span></div>
-  </h1>
-  <div class="h-role" id="h-role">
-    <span class="h-role-title">Sr. Data Scientist</span>
-    <span class="h-role-sep">—</span>
-    <span class="h-role-tag">Generative AI · LangGraph · AWS · RAG · LLMs</span>
-  </div>
-  <div class="hbot" id="hbot">
-    <p class="hdesc">Building AI systems that ship to production<br>and solve real business problems.</p>
-    <a href="#contact" class="hcta"><span>Let's Talk</span><span class="hcta-a">↗</span></a>
-  </div>
-  <div class="hsc" id="hsc"><span class="hscl" id="hscl"></span>Scroll</div>
-</section>
+    <section id="about" class="wrap block" aria-labelledby="about-title">
+      <h2 class="eyebrow" id="about-title">About</h2>
+      <div>
+        <h3>From wind turbines to clinical AI<span>.</span></h3>
+        <div class="bio">
+          <p>I started in wind engineering, studying why turbines underperformed. That led me to forecasting, machine learning, and now building AI systems that people use in their daily work.</p>
+          <p>At Teamlease, I’m building an AI agent that helps researchers define patient groups for clinical studies. I design the steps where a human reviewer checks the agent’s work.</p>
+        </div>
+        <dl class="facts">
+          <div><dt>Years of experience</dt><dd>8<span>+</span></dd></div>
+          <div><dt>Less time to resolve issues at Stem</dt><dd>40<span>%</span></dd></div>
+          <div><dt>Lower forecast error at Manikaran</dt><dd>12<span>%</span></dd></div>
+        </dl>
+      </div>
+    </section>
 
-<div class="mstrip lime">
-  <div class="mtrack">
-    <span class="mi">LangGraph</span><span class="mi">AWS Bedrock</span><span class="mi">Generative AI</span>
-    <span class="mi">RAG Pipelines</span><span class="mi">DSPy</span><span class="mi">LangChain</span>
-    <span class="mi">Deep Learning</span><span class="mi">FastAPI</span><span class="mi">Snowflake</span><span class="mi">PySpark</span>
-    <span class="mi">LangGraph</span><span class="mi">AWS Bedrock</span><span class="mi">Generative AI</span>
-    <span class="mi">RAG Pipelines</span><span class="mi">DSPy</span><span class="mi">LangChain</span>
-    <span class="mi">Deep Learning</span><span class="mi">FastAPI</span><span class="mi">Snowflake</span><span class="mi">PySpark</span>
-  </div>
-</div>
-<div class="mstrip dark">
-  <div class="mtrack rev">
-    <span class="mi">OpenAI</span><span class="mi">TensorFlow</span><span class="mi">PyTorch</span>
-    <span class="mi">Pinecone</span><span class="mi">Scikit-learn</span><span class="mi">Power BI</span>
-    <span class="mi">Docker</span><span class="mi">Jenkins CI/CD</span><span class="mi">Pandas</span><span class="mi">XGBoost</span>
-    <span class="mi">OpenAI</span><span class="mi">TensorFlow</span><span class="mi">PyTorch</span>
-    <span class="mi">Pinecone</span><span class="mi">Scikit-learn</span><span class="mi">Power BI</span>
-    <span class="mi">Docker</span><span class="mi">Jenkins CI/CD</span><span class="mi">Pandas</span><span class="mi">XGBoost</span>
-  </div>
-</div>
+    <section id="exps" class="wrap block" aria-labelledby="exp-title">
+      <h2 class="eyebrow" id="exp-title">Experience</h2>
+      <div class="roles">
+        <article>
+          <div class="period">Aug 2025 – Present<small>Gurgaon, India</small></div>
+          <div>
+            <h3>Teamlease</h3>
+            <h4>Senior Data Scientist</h4>
+            <p>I’m building a clinical cohort agent with LangGraph and Claude 3.5 via the VOX API. It maps study criteria to Snowflake data using an AWS knowledge base. I use DSPy to refine prompts and build human review into the workflow.</p>
+            <p class="stack">LangGraph · DSPy · AWS Bedrock · Snowflake · FastAPI</p>
+          </div>
+        </article>
+        <article>
+          <div class="period">Jun 2023 – Apr 2025<small>Gurgaon, India</small></div>
+          <div>
+            <h3>Stem Inc</h3>
+            <h4>Data Scientist</h4>
+            <p>I built a retrieval-augmented generation (RAG) system using OpenAI embeddings and Pinecone that cut issue resolution time by 40%. I also improved site load forecasts and automated analytics pipelines, increasing efficiency by 25%.</p>
+            <p class="stack">LangChain · OpenAI · Pinecone · Jenkins · AWS</p>
+          </div>
+        </article>
+        <article>
+          <div class="period">Sep 2022 – Jun 2023<small>New Delhi, India</small></div>
+          <div>
+            <h3>Manikaran Analytics</h3>
+            <h4>Analyst</h4>
+            <p>I reduced mean absolute error in wind energy forecasts by 12%, trained wind speed models using XGBoost and Random Forest, and freed up 25% of team resources through automation.</p>
+            <p class="stack">XGBoost · Random Forest · Pandas · SQL</p>
+          </div>
+        </article>
+        <article>
+          <div class="period">Mar 2020 – Aug 2022<small>Chennai, India</small></div>
+          <div>
+            <h3>Emergya Wind Turbines</h3>
+            <h4>Performance Analyst</h4>
+            <p>I used a convolutional neural network to classify turbine power curves, improving efficiency by 50%. Predicting equipment failures with machine learning helped cut maintenance costs by 20%.</p>
+            <p class="stack">TensorFlow · CNN · PySpark · Power BI · Python</p>
+          </div>
+        </article>
+        <article>
+          <div class="period">Mar 2017 – Mar 2020<small>Mumbai, India</small></div>
+          <div>
+            <h3>Wind World India Ltd</h3>
+            <h4>Engineer</h4>
+            <p>I analysed turbine performance and investigated the root causes of lost output, helping improve energy yield by 5%.</p>
+            <p class="stack">Excel · SQL · Python</p>
+          </div>
+        </article>
+      </div>
+    </section>
 
-<section id="about">
-  <div>
-    <div class="albl ru">001 — Profile</div>
-    <div class="abt ru">AI<br>THAT<br><span class="ac">SHIPS</span><br><span class="ol">TO PROD</span></div>
-    <div class="asts">
-      <div class="sb ru" style="--d:.10s"><div class="sn">8<sup>+</sup></div><div class="sl">Years Exp.</div></div>
-      <div class="sb ru" style="--d:.18s"><div class="sn">5</div><div class="sl">Companies</div></div>
-      <div class="sb ru" style="--d:.26s"><div class="sn">40<sup>%</sup></div><div class="sl">Res. Time ↓</div></div>
-      <div class="sb ru" style="--d:.34s"><div class="sn">1.5K</div><div class="sl">Medium Followers</div></div>
+    <section id="skills" class="wrap block" aria-labelledby="skills-title">
+      <h2 class="eyebrow" id="skills-title">Skills</h2>
+      <div class="skills">
+        <div><h3>Generative AI</h3><p>LangGraph, LangChain, DSPy, OpenAI, AWS Bedrock, Knowledge Bases, RAG, Pinecone</p></div>
+        <div><h3>Machine learning &amp; data</h3><p>TensorFlow, PyTorch, scikit-learn, XGBoost, Pandas, NumPy, PySpark, exploratory analysis, feature engineering</p></div>
+        <div><h3>Engineering</h3><p>Python, SQL, Bash, Linux, Git, Docker, Jenkins, CI/CD, FastAPI</p></div>
+        <div><h3>Cloud &amp; analytics</h3><p>AWS S3, EC2, Snowflake, Streamlit, Power BI, Plotly</p></div>
+      </div>
+    </section>
+
+    <section id="education" class="wrap block" aria-labelledby="ed-title">
+      <h2 class="eyebrow" id="ed-title">Education</h2>
+      <div class="education">
+        <div><h3>PGDBM in Operations Management</h3><p>NMIMS, Mumbai</p><span>2022</span></div>
+        <div><h3>B.E. in Instrumentation Engineering</h3><p>Rajiv Gandhi Institute of Technology, Mumbai</p><span>2016</span></div>
+        <h3>Certifications</h3>
+        <ul>
+          <li>Prompt Design in Vertex AI <span>Google</span></li>
+          <li>SQL for Data Science <span>Great Learning</span></li>
+          <li>The Data Science Course 2022 <span>Udemy</span></li>
+          <li>Generative AI with LangChain <span>Udemy</span></li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer id="contact">
+    <div class="wrap">
+      <div class="block">
+        <h2 class="eyebrow">Contact</h2>
+        <div>
+          <h3>Let’s talk<span>.</span></h3>
+          <a class="email" href="mailto:rohitsaroj29@gmail.com">rohitsaroj29@gmail.com <svg><use href="#arrow"/></svg></a>
+          <div class="networks">
+            <a href="https://www.linkedin.com/in/rohitsaroj/" target="_blank" rel="noopener">LinkedIn <svg><use href="#arrow"/></svg></a>
+            <a href="https://medium.com/@yash7" target="_blank" rel="noopener">Medium · 1.5K+ followers <svg><use href="#arrow"/></svg></a>
+          </div>
+        </div>
+      </div>
+      <div class="credit">© <span id="year"></span> Rohit Saroj <a href="#top">Back to top <svg><use href="#down"/></svg></a></div>
     </div>
-  </div>
-  <div class="abody ru" style="--d:.15s">
-    <p>Experienced Data Scientist with a track record across energy, cleantech, and healthcare AI. I specialise in <strong>Generative AI systems</strong> — building agents that work in production, not just notebooks.</p>
-    <p>My stack: <strong>LangGraph, DSPy, AWS Bedrock, LangChain, OpenAI</strong> — backed by deep classical ML, forecasting, and data engineering built over 8 years.</p>
-    <p>Currently designing a <span class="hi">clinical cohort-building AI agent</span> at Teamlease. Previously cut issue resolution time by <strong>40%</strong> at Stem Inc with a RAG system.</p>
-  </div>
-</section>
+  </footer>
 
-<div id="exps">
-  <div class="exstk" id="exstk">
-    <div class="exhd">
-      <h2 class="ru">WORK<br>HISTORY</h2>
-      <div class="exhdm ru">05 Roles · 2017 → Present</div>
+  <dialog id="chatWindow" aria-labelledby="chatName">
+    <div class="chat-header">
+      <img id="avatar" width="46" height="46" alt="">
+      <div><h2 id="chatName">Vanya</h2><p>Rohit’s AI assistant</p></div>
+      <button id="chatClose" aria-label="Close chat"><svg viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></svg></button>
     </div>
-    <div class="extwrap">
-      <div class="ext" id="ext">
-        <div class="exc"><div class="ecn">01 / 05</div><div class="ecr">SR. DATA SCIENTIST</div><div class="ecc">Teamlease</div><div class="ecp">Aug 2025 – Present · Gurgaon, IN</div><div class="ecb">GenAI-powered RWE Agent via LangGraph for clinical cohort building. Prompt optimisation with DSPy, Claude 3.5 via VOX API. AWS KB + Snowflake schema mapping. Human-in-the-loop review workflows.</div><div class="ect"><span>LangGraph</span><span>DSPy</span><span>AWS Bedrock</span><span>Snowflake</span><span>FastAPI</span></div></div>
-        <div class="exc"><div class="ecn">02 / 05</div><div class="ecr">DATA SCIENTIST</div><div class="ecc">Stem Inc</div><div class="ecp">Jun 2023 – Apr 2025 · Gurgaon, IN</div><div class="ecb">RAG system using OpenAI embeddings + Pinecone — resolution time down 40%. Enhanced site load forecasting, automated analytics pipelines (25% efficiency gain), AWS + Jenkins CI/CD.</div><div class="ect"><span>LangChain</span><span>OpenAI API</span><span>Pinecone</span><span>Jenkins</span><span>AWS</span></div></div>
-        <div class="exc"><div class="ecn">03 / 05</div><div class="ecr">ANALYST</div><div class="ecc">Manikaran Analytics</div><div class="ecp">Sep 2022 – Jun 2023 · New Delhi, IN</div><div class="ecb">Refined wind energy forecasting — MAE down 12%. Wind speed prediction with XGBoost & Random Forest. Automated tasks saving 25% team resources.</div><div class="ect"><span>XGBoost</span><span>Random Forest</span><span>Pandas</span><span>SQL</span></div></div>
-        <div class="exc"><div class="ecn">04 / 05</div><div class="ecr">PERFORMANCE ANALYST</div><div class="ecc">Emergya Wind Turbines</div><div class="ecp">Mar 2020 – Aug 2022 · Chennai, IN</div><div class="ecb">CNN model for turbine power curve classification — 50% efficiency improvement. ML-based failure prediction, 20% maintenance cost reduction. Python GUI automation.</div><div class="ect"><span>TensorFlow</span><span>CNN</span><span>PySpark</span><span>Power BI</span></div></div>
-        <div class="exc"><div class="ecn">05 / 05</div><div class="ecr">ENGINEER</div><div class="ecc">Wind World India Ltd</div><div class="ecp">Mar 2017 – Mar 2020 · Mumbai, IN</div><div class="ecb">5% energy yield improvement through turbine performance analysis and root cause investigation. Foundation in data-driven engineering practice.</div><div class="ect"><span>Excel</span><span>SQL</span><span>Python</span></div></div>
-        <div style="width:4vw;flex-shrink:0"></div>
+    <div id="chatMessages" role="log" aria-label="Conversation">
+      <p>Hi, I’m Vanya. What would you like to know about Rohit?</p>
+      <div id="suggestions">
+        <button>What’s he working on?</button>
+        <button>Tell me about his AI projects</button>
+        <button>How can I contact him?</button>
       </div>
     </div>
-  </div>
-</div>
-
-<section id="skills">
-  <div class="skh">
-    <h2 id="skh2">SKILLS</h2>
-    <div class="skhs ru">Technical competencies<br>across the full ML stack</div>
-  </div>
-  <div class="skst" id="skst">
-    <span class="word">Expert</span><span class="word">in</span><span class="word">Python,</span>
-    <span class="word">building</span><span class="word">Generative</span><span class="word">AI</span>
-    <span class="word">agents</span><span class="word">with</span><span class="word">LangGraph</span>
-    <span class="word">and</span><span class="word">DSPy,</span><span class="word">deploying</span>
-    <span class="word">RAG</span><span class="word">pipelines</span><span class="word">on</span>
-    <span class="word">AWS</span><span class="word">Bedrock,</span><span class="word">training</span>
-    <span class="word">deep</span><span class="word">learning</span><span class="word">models</span>
-    <span class="word">with</span><span class="word">TensorFlow</span><span class="word">and</span><span class="word">PyTorch.</span>
-  </div>
-  <div class="skgrid">
-    <div class="skcol ru" style="--d:0s"><div class="skcl">Programming</div>
-      <div class="skil"><span class="skt">Python</span><span class="skd"></span></div>
-      <div class="skil"><span class="skt">SQL</span><span class="skd"></span></div>
-      <div class="skil"><span class="skt">Git / Docker</span><span class="skd"></span></div>
-      <div class="skil"><span class="skt">Jenkins / CI/CD</span><span class="skd"></span></div>
-      <div class="skil"><span class="skt">Bash / Linux</span><span class="skd"></span></div>
-    </div>
-    <div class="skcol ru" style="--d:.08s"><div class="skcl">Generative AI</div>
-      <div class="skil"><span class="skt">LangGraph</span><span class="skd"></span></div>
-      <div class="skil"><span class="skt">LangChain</span><span class="skd"></span></div>
-      <div class="skil"><span class="skt">DSPy</span><span class="skd"></span></div>
-      <div class="skil"><span class="skt">OpenAI / Bedrock</span><span class="skd"></span></div>
-      <div class="skil"><span class="skt">RAG / Pinecone</span><span class="skd"></span></div>
-    </div>
-    <div class="skcol ru" style="--d:.16s"><div class="skcl">ML / Data</div>
-      <div class="skil"><span class="skt">TensorFlow / PyTorch</span><span class="skd"></span></div>
-      <div class="skil"><span class="skt">Scikit-learn / XGBoost</span><span class="skd"></span></div>
-      <div class="skil"><span class="skt">Pandas / NumPy</span><span class="skd"></span></div>
-      <div class="skil"><span class="skt">PySpark</span><span class="skd"></span></div>
-      <div class="skil"><span class="skt">EDA / Feature Eng.</span><span class="skd"></span></div>
-    </div>
-    <div class="skcol ru" style="--d:.24s"><div class="skcl">Cloud / Infra</div>
-      <div class="skil"><span class="skt">AWS S3 / EC2</span><span class="skd"></span></div>
-      <div class="skil"><span class="skt">AWS Bedrock / KB</span><span class="skd"></span></div>
-      <div class="skil"><span class="skt">Snowflake</span><span class="skd"></span></div>
-      <div class="skil"><span class="skt">FastAPI / Streamlit</span><span class="skd"></span></div>
-      <div class="skil"><span class="skt">Power BI / Plotly</span><span class="skd"></span></div>
-    </div>
-  </div>
-</section>
-
-<section id="education">
-  <div>
-    <div class="edtit ru">EDU<span class="gh">CATION</span></div>
-    <div class="edi ru" style="--d:.05s"><div class="edy">2022</div><div class="edd">PGDBM — Operations Management</div><div class="edin">NMIMS, Mumbai</div></div>
-    <div class="edi ru" style="--d:.12s"><div class="edy">2016</div><div class="edd">B.E. — Instrumentation Engineering</div><div class="edin">Rajiv Gandhi Institute of Technology, Mumbai</div></div>
-  </div>
-  <div>
-    <div class="edtit ru" style="--d:.06s">CERTIFI<span class="gh">CATIONS</span></div>
-    <div class="ci ru" style="--d:.00s"><span class="cin">01</span><div><div class="cnt">Prompt Design in Vertex AI</div><div class="cor">Google</div></div></div>
-    <div class="ci ru" style="--d:.07s"><span class="cin">02</span><div><div class="cnt">SQL for Data Science</div><div class="cor">Great Learning</div></div></div>
-    <div class="ci ru" style="--d:.14s"><span class="cin">03</span><div><div class="cnt">The Data Science Course 2022</div><div class="cor">Udemy</div></div></div>
-    <div class="ci ru" style="--d:.21s"><span class="cin">04</span><div><div class="cnt">Generative AI with LangChain</div><div class="cor">Udemy</div></div></div>
-  </div>
-</section>
-
-<section id="contact">
-  <div class="clab">005 — Get in Touch</div>
-  <div class="ctit" id="ctit">
-    <span class="ctit-line"><span class="c-word">LET'S</span></span>
-    <span class="ctit-line"><span class="c-word ghl">WORK</span></span>
-    <span class="ctit-line"><span class="c-word">TOGETHER</span></span>
-  </div>
-  <div class="cbot">
-    <div>
-      <div class="clbl">Direct Links</div>
-      <a href="mailto:rohitsaroj29@gmail.com" class="clnk"><span class="clnkn">rohitsaroj29@gmail.com</span><span class="clnka">↗</span></a>
-      <a href="https://www.linkedin.com/in/rohitsaroj/" target="_blank" class="clnk"><span class="clnkn">LinkedIn — rohitsaroj</span><span class="clnka">↗</span></a>
-      <a href="https://medium.com/@yash7" target="_blank" class="clnk"><span class="clnkn">Medium — 1.5K+ Followers</span><span class="clnka">↗</span></a>
-    </div>
-    <div class="fsig">© 2025 Rohit Saroj<br>All rights reserved<br><span style="opacity:.4">Gurgaon, India</span></div>
-  </div>
-</section>
-
-<!-- ─── CHAT WIDGET ────────────────────────────────────────────── -->
-<div class="chatbot-container">
-    <div class="chat-window" id="chatWindow">
-        <div class="chat-header">
-            <div class="chat-header-content">
-                <img id="vanyaHeaderAvatar" src="vanya_avatar.png" alt="Vanya Avatar">
-                <div>
-                    <h4>Vanya</h4>
-                    <span class="chat-status">Online</span>
-                </div>
-            </div>
-            <button class="chat-close" id="chatClose">
-                <i class="fas fa-times"></i>
-            </button>
-        </div>
-        <div class="chat-messages" id="chatMessages">
-            <div class="bot-message">
-                <div class="message-content">
-                    Hey there! 👋 I'm Vanya, Rohit's AI assistant. Ask me anything about his experience, skills, or how to connect with him!
-                </div>
-            </div>
-        </div>
-        <div class="chat-input-container">
-            <input type="text" id="chatInput" placeholder="Type your message..." autocomplete="off">
-            <button id="chatSend">
-                <i class="fas fa-paper-plane"></i>
-            </button>
-        </div>
-    </div>
-    <button class="chat-button" id="chatButton" title="Chat with Vanya">
-        <img id="vanyaButtonAvatar" src="vanya_avatar.png" alt="Chat with Vanya">
-    </button>
-</div>
-
-<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
-<script>
-(function(){
-  if(typeof gsap==='undefined'||typeof ScrollTrigger==='undefined'){return;}
-  gsap.registerPlugin(ScrollTrigger);
-
-  /* ── Cursor ─────────────────────── */
-  var cd=document.getElementById('cd');
-  var mx=0,my=0;
-  document.addEventListener('mousemove',function(e){mx=e.clientX;my=e.clientY;gsap.set(cd,{x:mx,y:my});});
-  var hEls=document.querySelectorAll('a,.exc,.skil,.ci,button');
-  hEls.forEach(function(el){
-    el.addEventListener('mouseenter',function(){document.body.classList.add('ch');});
-    el.addEventListener('mouseleave',function(){document.body.classList.remove('ch');});
-  });
-  var tEls=document.querySelectorAll('.ctit,.abt,.exhd h2,.skh h2');
-  tEls.forEach(function(el){
-    el.addEventListener('mouseenter',function(){document.body.classList.add('ct');});
-    el.addEventListener('mouseleave',function(){document.body.classList.remove('ct');});
-  });
-
-  /* ── Loader ─────────────────────── */
-  var lb=document.getElementById('lb'),lp=document.getElementById('lp');
-  var lns=document.getElementById('lns'),loader=document.getElementById('loader');
-  gsap.fromTo(lns,{yPercent:100},{yPercent:0,duration:0.8,ease:'power3.out',delay:0.2});
-  /* Cycle through optimizer phrases */
-  var phrases=['CONVERGING','OPTIMIZING','MINIMIZING LOSS','DESCENDING','BACK PROPAGATING','REACHING MINIMA'];
-  var pIdx=0;
-  setInterval(function(){
-    pIdx=(pIdx+1)%phrases.length;
-    var el=document.getElementById('lns');
-    if(el){ el.childNodes[0].textContent=phrases[pIdx]; }
-  },1800);
-
-  /* ── 2D Gradient Descent Canvas ─────────────── */
-  (function(){
-    var cvs=document.getElementById('gd-canvas');
-    if(!cvs)return;
-    var ctx=cvs.getContext('2d');
-    var W,H,OX,OY,SX,SY; /* origin screen pos, scale x/y */
-
-    /* ── Layout constants ───────────────────────
-       The curve spans w ∈ [-1, 1] in data space.
-       We map data → screen with padding so the
-       curve fills ~70% of width and ~55% of height,
-       sitting in the upper 60% of the canvas.
-    ─────────────────────────────────────────────── */
-    function resize(){
-      W=cvs.offsetWidth; H=cvs.offsetHeight;
-      cvs.width=W*devicePixelRatio; cvs.height=H*devicePixelRatio;
-      ctx.scale(devicePixelRatio,devicePixelRatio);
-      /* Bowl sits in top 55% of canvas, centred horizontally.
-         w range: -1 to 1.  loss range: 0 (bottom) to 1 (rim).
-         We want the bowl arms to curve steeply upward, so
-         keep SX narrow and SY tall. */
-      var rimPad = W * 0.13;          /* horizontal margin each side */
-      SX = (W - rimPad*2) / 2.0;     /* pixels per unit w (range 2 → full width) */
-      var bowlTop  = H * 0.08;        /* y of rim (loss=1) */
-      var bowlBot  = H * 0.56;        /* y of minimum (loss=0) */
-      SY = bowlBot - bowlTop;         /* pixels per unit loss */
-      OX = W / 2;                     /* w=0 → screen centre */
-      OY = bowlBot;                   /* loss=0 → bowlBot */
-    }
-    resize();
-    window.addEventListener('resize',function(){ctx.setTransform(1,0,0,1,0,0);resize();});
-
-    /* ── Pure symmetric parabola: f(w) = w²
-       Global min at w=0, f=0.  Rim at w=±1, f=1.
-       Ball starts at w=−0.95, rolls to 0 with bouncy momentum. ── */
-    function f(w) { return w * w; }
-    function df(w){ return 2 * w; }
-
-    /* w → screen x,  loss-value → screen y */
-    function sx(w){ return OX + w * SX; }
-    function sy(v){ return OY - v * SY; }  /* v=0 → OY (bottom), v=1 → OY-SY (top) */
-
-    /* ── Pre-build curve path (recomputed on resize) ── */
-    var CURVE_PTS = 300;
-    var curveX = [], curveY = [];
-    function buildCurve(){
-      curveX=[]; curveY=[];
-      for(var i=0;i<=CURVE_PTS;i++){
-        var ww = -1 + i*(2/CURVE_PTS);
-        curveX.push(sx(ww));
-        curveY.push(sy(f(ww)));
-      }
-    }
-    buildCurve();
-    /* rebuild on resize after scale is recalculated */
-    var _origResize = window.onresize;
-    window.addEventListener('resize', buildCurve);
-
-    /* ── Draw the bowl curve ─────────────────────── */
-    function drawCurve(){
-      /* ── Filled area (lime glow under curve) */
-      ctx.beginPath();
-      ctx.moveTo(curveX[0], OY + 4);
-      for(var i=0;i<=CURVE_PTS;i++) ctx.lineTo(curveX[i], curveY[i]);
-      ctx.lineTo(curveX[CURVE_PTS], OY + 4);
-      ctx.closePath();
-      var fillGrd = ctx.createLinearGradient(OX, sy(1), OX, OY);
-      fillGrd.addColorStop(0, 'rgba(200,244,0,0.00)');
-      fillGrd.addColorStop(1, 'rgba(200,244,0,0.07)');
-      ctx.fillStyle = fillGrd;
-      ctx.fill();
-
-      /* ── Curve stroke — bright white line */
-      ctx.beginPath();
-      ctx.moveTo(curveX[0], curveY[0]);
-      for(var j=1;j<=CURVE_PTS;j++) ctx.lineTo(curveX[j], curveY[j]);
-      ctx.strokeStyle = 'rgba(242,240,235,0.55)';
-      ctx.lineWidth = 2;
-      ctx.stroke();
-
-      /* ── Global minimum dot + label */
-      var mx = sx(0), my = sy(0);
-      /* dashed vertical from min to x-axis */
-      ctx.setLineDash([3, 5]);
-      ctx.beginPath(); ctx.moveTo(mx, my + 3); ctx.lineTo(mx, OY + 10);
-      ctx.strokeStyle = 'rgba(200,244,0,0.30)';
-      ctx.lineWidth = 1; ctx.stroke();
-      ctx.setLineDash([]);
-      /* lime diamond */
-      ctx.save();
-      ctx.translate(mx, my - 16);
-      ctx.rotate(Math.PI / 4);
-      ctx.fillStyle = 'rgba(200,244,0,0.90)';
-      ctx.fillRect(-4, -4, 8, 8);
-      ctx.restore();
-      /* label */
-      ctx.font = '700 10px "JetBrains Mono",monospace';
-      ctx.fillStyle = 'rgba(200,244,0,0.65)';
-      ctx.textAlign = 'center';
-      ctx.fillText('GLOBAL MIN', mx, my - 30);
-
-      /* ── Axis labels */
-      ctx.font = '10px "JetBrains Mono",monospace';
-      ctx.fillStyle = 'rgba(242,240,235,0.20)';
-      ctx.textAlign = 'center';
-      ctx.fillText('w  (weight)', OX, OY + 32);
-      ctx.save();
-      ctx.translate(W * 0.05, OY - SY * 0.5);
-      ctx.rotate(-Math.PI / 2);
-      ctx.fillText('Loss', 0, 0);
-      ctx.restore();
-    }
-
-    /* ── Trail ──────────────────────────────────── */
-    var trail=[];
-    var MAX_TRAIL=80;
-
-    function drawTrail(){
-      if(trail.length<2)return;
-      for(var i=1;i<trail.length;i++){
-        var frac=i/trail.length;
-        var tw=trail[i-1], tw2=trail[i];
-        ctx.beginPath();
-        ctx.moveTo(sx(tw),sy(f(tw)));
-        ctx.lineTo(sx(tw2),sy(f(tw2)));
-        ctx.strokeStyle='rgba(200,244,0,'+(frac*0.45).toFixed(3)+')';
-        ctx.lineWidth=frac*2.5+0.5;
-        ctx.stroke();
-      }
-    }
-
-    /* ── Ball ───────────────────────────────────── */
-    function drawBall(w, pulseR){
-      var bx=sx(w), by=sy(f(w));
-      /* drop shadow / ground connection */
-      ctx.beginPath();
-      ctx.moveTo(bx,by); ctx.lineTo(bx,OY);
-      ctx.strokeStyle='rgba(242,240,235,0.07)';
-      ctx.lineWidth=1; ctx.setLineDash([2,4]); ctx.stroke();
-      ctx.setLineDash([]);
-
-      /* outer glow ring — pulses on bounce */
-      var gr=10+pulseR*14;
-      var grd=ctx.createRadialGradient(bx,by,0,bx,by,gr);
-      grd.addColorStop(0,'rgba(242,240,235,'+(0.35+pulseR*0.25).toFixed(2)+')');
-      grd.addColorStop(0.45,'rgba(242,240,235,'+(0.10+pulseR*0.10).toFixed(2)+')');
-      grd.addColorStop(1,'rgba(242,240,235,0)');
-      ctx.beginPath(); ctx.arc(bx,by,gr,0,Math.PI*2);
-      ctx.fillStyle=grd; ctx.fill();
-
-      /* core white circle */
-      ctx.beginPath(); ctx.arc(bx,by,6,0,Math.PI*2);
-      ctx.fillStyle='rgba(242,240,235,0.95)'; ctx.fill();
-      ctx.strokeStyle='rgba(200,244,0,0.6)'; ctx.lineWidth=1.5; ctx.stroke();
-    }
-
-    /* ── Gradient arrow ─────────────────────────── */
-    function drawGradArrow(w, showGrad){
-      if(!showGrad) return;
-      var bx=sx(w), by=sy(f(w));
-      var slope=df(w);
-      if(Math.abs(slope)<0.05) return; /* at minimum, no arrow */
-      /* Step ahead small dw in descent direction and follow the curve */
-      var dw=slope>0?-0.12:0.12;
-      var w2=Math.max(-1.0,Math.min(1.0,w+dw));
-      var ex=sx(w2), ey=sy(f(w2));
-      var len=Math.sqrt((ex-bx)*(ex-bx)+(ey-by)*(ey-by));
-      if(len<4) return;
-      ctx.beginPath(); ctx.moveTo(bx,by); ctx.lineTo(ex,ey);
-      ctx.strokeStyle='rgba(200,244,0,0.60)';
-      ctx.lineWidth=1.8; ctx.stroke();
-      /* arrowhead along curve tangent */
-      var ang=Math.atan2(ey-by,ex-bx);
-      var ah=7;
-      ctx.beginPath();
-      ctx.moveTo(ex,ey);
-      ctx.lineTo(ex-ah*Math.cos(ang-0.4),ey-ah*Math.sin(ang-0.4));
-      ctx.lineTo(ex-ah*Math.cos(ang+0.4),ey-ah*Math.sin(ang+0.4));
-      ctx.closePath();
-      ctx.fillStyle='rgba(200,244,0,0.60)'; ctx.fill();
-    }
-
-    /* ── Simulation state ───────────────────────── */
-    var w=-0.95;       /* start near left rim of bowl */
-    var vel2=0;
-    var iter=0;
-    var lossVal2=f(w);
-    var loadPct=0;
-    var pulseR=0;      /* bounce pulse 0-1 */
-    var prevSignVel=0;
-    var phaseNames2=['EXPLORING','DESCENDING','CONVERGING','OPTIMIZED'];
-    var gdPhase2=0;
-
-    /* ── GD step ─────────────────────────────────── */
-    function gdStep(){
-      iter++;
-      var lr, momentum2, noise2;
-      if(loadPct<28)      { gdPhase2=0; lr=0.28; momentum2=0.30; noise2=0.12; }
-      else if(loadPct<58) { gdPhase2=1; lr=0.16; momentum2=0.50; noise2=0.04; }
-      else if(loadPct<86) { gdPhase2=2; lr=0.08; momentum2=0.68; noise2=0.008; }
-      else                { gdPhase2=3; lr=0.02; momentum2=0.82; noise2=0.0; }
-
-      var g=df(w);
-      var n=(Math.random()-0.5)*noise2;
-      vel2=momentum2*vel2 - lr*(g+n);
-      var prevW=w;
-      w+=vel2;
-      w=Math.max(-1.0,Math.min(1.0,w));
-
-      /* detect direction change = bounce → trigger pulse */
-      var signVel=vel2>0?1:-1;
-      if(prevSignVel!==0 && signVel!==prevSignVel && Math.abs(vel2)<0.2){
-        pulseR=1.0; /* trigger bounce flash */
-      }
-      prevSignVel=signVel;
-
-      lossVal2=f(w);
-      trail.push(w);
-      if(trail.length>MAX_TRAIL) trail.shift();
-
-      /* update HUD */
-      var eI=document.getElementById('ld-iter');
-      var eL=document.getElementById('ld-loss');
-      var eLr=document.getElementById('ld-lr');
-      var eP=document.getElementById('ld-phase');
-      if(eI)  eI.textContent=String(iter).padStart(3,'0');
-      if(eL)  eL.textContent=lossVal2.toFixed(4);
-      if(eLr) eLr.textContent=lr.toFixed(3);
-      if(eP)  eP.textContent=phaseNames2[gdPhase2];
-    }
-
-    /* ── Render loop ────────────────────────────── */
-    var last2=0;
-    function frame(ts){
-      if(!document.getElementById('loader')||document.getElementById('loader').style.display==='none') return;
-      requestAnimationFrame(frame);
-      var dt=Math.min((ts-last2)/1000,0.05); last2=ts;
-
-      /* 2-3 physics steps per frame for snappy feel */
-      var steps=gdPhase2<2?3:2;
-      for(var s=0;s<steps;s++) gdStep();
-
-      /* decay pulse */
-      pulseR=Math.max(0,pulseR-dt*3.5);
-
-      /* clear */
-      ctx.clearRect(0,0,W,H);
-      ctx.fillStyle='#080808'; ctx.fillRect(0,0,W,H);
-
-      drawCurve();
-      drawTrail();
-      drawGradArrow(w, gdPhase2<3);
-      drawBall(w, pulseR);
-    }
-
-    requestAnimationFrame(frame);
-    window.__setGdPct=function(p){ loadPct=p; };
-  })();
-
-  /* ── Loading progress ────────────────────────── */
-  var pct=0;
-  var iv=setInterval(function(){
-    var inc;
-    if(pct<28)      inc=Math.random()*2.5+0.6;
-    else if(pct<58) inc=Math.random()*4.5+1.8;
-    else if(pct<86) inc=Math.random()*6+2.5;
-    else            inc=Math.random()*1.8+0.4;
-    pct=Math.min(pct+inc,100);
-    if(window.__setGdPct) window.__setGdPct(pct);
-    lb.style.width=pct+'%';
-    lp.textContent=Math.round(pct)+'%';
-    if(pct>=100){clearInterval(iv);launchIntro();}
-  },80);
-
-  function launchIntro(){
-    setTimeout(function(){
-      gsap.to(loader,{yPercent:-100,duration:0.9,ease:'power4.inOut',onComplete:function(){loader.style.display='none';}});
-      gsap.to('#mnav',{opacity:1,duration:0.6,delay:0.4});
-      gsap.fromTo('#hl1',{yPercent:110},{yPercent:0,duration:1,ease:'power4.out',delay:0.5});
-      gsap.fromTo('#hl2',{yPercent:110},{yPercent:0,duration:1,ease:'power4.out',delay:0.65});
-      gsap.fromTo('#h-role',{opacity:0,y:16},{opacity:1,y:0,duration:0.7,ease:'power3.out',delay:0.85});
-      gsap.fromTo('#hbot',{opacity:0,y:28},{opacity:1,y:0,duration:0.8,ease:'power3.out',delay:1.0});
-      gsap.fromTo('#hsc',{opacity:0},{opacity:1,duration:0.7,delay:1.2});
-    },250);
-  }
-
-  /* ── Hero parallax ──────────────── */
-  ScrollTrigger.create({
-    trigger:'#hero',start:'top top',end:'bottom top',scrub:1.2,
-    onUpdate:function(s){
-      var p=s.progress;
-      gsap.set('#hbg',{y:p*110,opacity:Math.max(0,1-p*1.3)});
-      gsap.set('#hl1',{y:p*-55});
-      gsap.set('#hl2',{y:p*-38});
-      gsap.set('#hscl',{scaleX:1-p});
-    }
-  });
-
-  /* ── Scroll reveal (IntersectionObserver) ── */
-  var io=new IntersectionObserver(function(entries){
-    entries.forEach(function(e){
-      if(!e.isIntersecting)return;
-      var el=e.target;
-      var d=parseFloat(getComputedStyle(el).getPropertyValue('--d'))||0;
-      gsap.fromTo(el,{y:60,opacity:0},{y:0,opacity:1,duration:0.95,delay:d,ease:'power3.out'});
-      io.unobserve(el);
-    });
-  },{threshold:0.1});
-  document.querySelectorAll('.ru').forEach(function(el){io.observe(el);});
-
-  /* ── Skills heading clip ────────── */
-  var skDone=false;
-  var skIO=new IntersectionObserver(function(e){
-    if(e[0].isIntersecting&&!skDone){
-      skDone=true;
-      gsap.to('#skh2',{clipPath:'inset(0 0% 0 0)',duration:1.2,ease:'power4.inOut'});
-      skIO.disconnect();
-    }
-  },{threshold:0.2});
-  skIO.observe(document.getElementById('skills'));
-
-  /* ── Skills word scrub ──────────── */
-  var words=document.querySelectorAll('.word');
-  ScrollTrigger.create({
-    trigger:'#skills',start:'top 65%',end:'center 45%',scrub:1,
-    onUpdate:function(s){
-      var lit=Math.floor(s.progress*words.length);
-      words.forEach(function(w,i){w.classList.toggle('lit',i<=lit);});
-    }
-  });
-
-  /* ── About parallax ─────────────── */
-  ScrollTrigger.create({
-    trigger:'#about',start:'top bottom',end:'bottom top',scrub:1.5,
-    onUpdate:function(s){gsap.set('.abt',{y:(s.progress-0.5)*-60});}
-  });
-
-  /* ── Horizontal exp scroll ──────── */
-  var expST=null;
-  function buildExp(){
-    if(expST){expST.kill();expST=null;}
-    var track=document.getElementById('ext');
-    var section=document.getElementById('exps');
-    gsap.set(track,{x:0});
-    var tw=track.scrollWidth-window.innerWidth+window.innerWidth*0.08;
-    section.style.height=(tw+window.innerHeight)+'px';
-    expST=ScrollTrigger.create({
-      trigger:'#exps',start:'top top',end:'+='+tw,
-      scrub:1,pin:'#exstk',anticipatePin:1,
-      onUpdate:function(s){gsap.set(track,{x:-s.progress*tw});}
-    });
-    /* Reveal cards once on enter */
-    var revealed=false;
-    var rio=new IntersectionObserver(function(e){
-      if(e[0].isIntersecting&&!revealed){
-        revealed=true;
-        gsap.fromTo('.exc',{opacity:0,y:36},{opacity:1,y:0,duration:0.8,stagger:0.1,ease:'power3.out'});
-        rio.disconnect();
-      }
-    },{threshold:0.05});
-    rio.observe(section);
-  }
-
-  var fontsReady=document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve();
-  fontsReady.then(function(){setTimeout(buildExp,80);});
-  window.addEventListener('resize',function(){setTimeout(buildExp,120);});
-
-  /* ── Contact title reveal ───────── */
-  var ctDone=false;
-  var ctIO=new IntersectionObserver(function(e){
-    if(e[0].isIntersecting&&!ctDone){
-      ctDone=true;
-      gsap.to('#ctit .c-word',{y:0,duration:1,stagger:0.12,ease:'power4.out'});
-      ctIO.disconnect();
-    }
-  },{threshold:0.15});
-  ctIO.observe(document.getElementById('contact'));
-
-})();
-</script>
-<script>
-/* Neural Network Training Animation */
-(function(){
-  var cvs=document.getElementById('nn-canvas');
-  if(!cvs)return;
-  var ctx=cvs.getContext('2d');
-  var W,H;
-  var LAYERS=[4,6,6,4,2];
-  var nodes=[],edges=[];
-
-  function resize(){
-    W=cvs.offsetWidth; H=cvs.offsetHeight;
-    cvs.width=W*devicePixelRatio; cvs.height=H*devicePixelRatio;
-    ctx.scale(devicePixelRatio,devicePixelRatio);
-    build();
-  }
-
-  function build(){
-    nodes=[]; edges=[];
-    var isMobile=W<768;
-    var navH=60;
-    var safeTop,safeBot,safeLeft,safeRight;
-    if(isMobile){
-      safeTop=navH+H*0.04; safeBot=H*0.44;
-      safeLeft=W*0.06; safeRight=W*0.94;
-    } else {
-      safeTop=navH+H*0.04; safeBot=H*0.70;
-      safeLeft=W*0.14; safeRight=W*0.86;
-    }
-    var xS=safeLeft, xE=safeRight;
-    var xSt=(xE-xS)/(LAYERS.length-1);
-    var yT=safeTop, yB=safeBot;
-    LAYERS.forEach(function(cnt,li){
-      var x=xS+li*xSt;
-      var yRange=yB-yT;
-      var yStep=cnt>1?yRange/(cnt-1):0;
-      var yOff=cnt===1?(yT+yB)/2:yT;
-      for(var ni=0;ni<cnt;ni++){
-        nodes.push({x:x,y:yOff+ni*yStep,layer:li,idx:ni,act:0,glow:0,bias:Math.random()*0.25});
-      }
-    });
-    var lnodes=[];
-    LAYERS.forEach(function(_,li){lnodes.push(nodes.filter(function(n){return n.layer===li;}));});
-    for(var li=0;li<LAYERS.length-1;li++){
-      lnodes[li].forEach(function(a){
-        lnodes[li+1].forEach(function(b){
-          edges.push({a:a,b:b,w:(Math.random()-0.5)*0.8+0.2});
-        });
-      });
-    }
-  }
-
-  var epoch=0,loss=2.4,phase='idle',phaseT=0;
-  var phaseDur={idle:0.4,forward:1.8,backward:1.5,update:0.6};
-  var pulses=[];
-
-  function spawnFwd(){
-    edges.forEach(function(e){
-      var d=(e.a.layer/(LAYERS.length-1))*0.65;
-      pulses.push({e:e,t:-d,dir:1,sp:0.85,bwd:false,done:false});
-    });
-  }
-  function spawnBwd(){
-    edges.forEach(function(e){
-      var d=((LAYERS.length-2-e.a.layer)/(LAYERS.length-1))*0.55;
-      pulses.push({e:e,t:-d,dir:-1,sp:0.8,bwd:true,done:false});
-    });
-  }
-
-  function eio(t){return t<0.5?2*t*t:1-Math.pow(-2*t+2,2)/2;}
-  function lerp(a,b,t){return a+(b-a)*t;}
-  function clamp(v,a,b){return Math.max(a,Math.min(b,v));}
-
-  function updAct(){
-    if(phase==='forward'){
-      nodes.forEach(function(n){
-        var wave=phaseT*(LAYERS.length-1);
-        n.glow=clamp(1-Math.abs(n.layer-wave)*0.75,0,1);
-      });
-    } else if(phase==='backward'){
-      nodes.forEach(function(n){
-        var wave=(1-phaseT)*(LAYERS.length-1);
-        n.glow=clamp(1-Math.abs(n.layer-wave)*0.75,0,1)*0.75;
-      });
-    } else if(phase==='update'){
-      nodes.forEach(function(n){n.glow=lerp(n.glow,n.bias,0.1);});
-    } else {
-      nodes.forEach(function(n){n.glow*=0.93;});
-    }
-  }
-
-  var last=0;
-  function draw(ts){
-    requestAnimationFrame(draw);
-    var dt=Math.min((ts-last)/1000,0.05); last=ts;
-    ctx.clearRect(0,0,W,H);
-
-    phaseT+=dt/phaseDur[phase];
-    if(phaseT>=1){
-      phaseT=0;
-      if(phase==='idle'){phase='forward';spawnFwd();}
-      else if(phase==='forward'){phase='backward';spawnBwd();}
-      else if(phase==='backward'){phase='update';}
-      else{
-        phase='idle';
-        epoch=Math.min(epoch+1,999);
-        loss=Math.max(0.03,loss*(0.87+Math.random()*0.08));
-      }
-    }
-    updAct();
-
-    /* edges */
-    edges.forEach(function(e){
-      var a=0.025+Math.abs(e.w)*0.025;
-      ctx.beginPath();
-      ctx.moveTo(e.a.x,e.a.y);
-      ctx.lineTo(e.b.x,e.b.y);
-      ctx.strokeStyle='rgba(242,240,235,'+a.toFixed(3)+')';
-      ctx.lineWidth=0.5; ctx.stroke();
-    });
-
-    /* pulses */
-    pulses=pulses.filter(function(p){return!p.done;});
-    pulses.forEach(function(p){
-      p.t+=dt*p.sp;
-      if(p.t<0)return;
-      if(p.t>1){p.done=true;return;}
-      var t=eio(p.t);
-      var ax=p.dir===1?p.e.a.x:p.e.b.x, ay=p.dir===1?p.e.a.y:p.e.b.y;
-      var bx=p.dir===1?p.e.b.x:p.e.a.x, by=p.dir===1?p.e.b.y:p.e.a.y;
-      var px=lerp(ax,bx,t), py=lerp(ay,by,t);
-      var col=p.bwd?'200,244,0':'242,240,235';
-      var r=(W<768)?(p.bwd?3.5:2.5):(p.bwd?5:3.5);
-      var grd=ctx.createRadialGradient(px,py,0,px,py,r*3.5);
-      grd.addColorStop(0,'rgba('+col+',0.9)');
-      grd.addColorStop(0.5,'rgba('+col+',0.3)');
-      grd.addColorStop(1,'rgba('+col+',0)');
-      ctx.beginPath(); ctx.arc(px,py,r*3.5,0,Math.PI*2);
-      ctx.fillStyle=grd; ctx.fill();
-      var t0=Math.max(0,t-0.2);
-      var tx0=lerp(ax,bx,t0), ty0=lerp(ay,by,t0);
-      var tg=ctx.createLinearGradient(tx0,ty0,px,py);
-      tg.addColorStop(0,'rgba('+col+',0)');
-      tg.addColorStop(1,'rgba('+col+',0.6)');
-      ctx.beginPath(); ctx.moveTo(tx0,ty0); ctx.lineTo(px,py);
-      ctx.strokeStyle=tg; ctx.lineWidth=p.bwd?1.8:1.2; ctx.stroke();
-    });
-
-    /* nodes */
-    var isMob=W<768;
-    nodes.forEach(function(n){
-      var g=n.glow, r=isMob?3.2:4.5;
-      if(g>0.02){
-        var ng=ctx.createRadialGradient(n.x,n.y,0,n.x,n.y,r*5);
-        ng.addColorStop(0,'rgba(242,240,235,'+(g*0.28).toFixed(3)+')');
-        ng.addColorStop(1,'rgba(242,240,235,0)');
-        ctx.beginPath(); ctx.arc(n.x,n.y,r*5,0,Math.PI*2);
-        ctx.fillStyle=ng; ctx.fill();
-      }
-      ctx.beginPath(); ctx.arc(n.x,n.y,r,0,Math.PI*2);
-      ctx.fillStyle='rgba(242,240,235,'+(0.07+g*0.5).toFixed(3)+')';
-      ctx.fill();
-      ctx.strokeStyle='rgba(242,240,235,'+(0.18+g*0.55).toFixed(3)+')';
-      ctx.lineWidth=0.7; ctx.stroke();
-    });
-
-    /* layer labels — desktop only */
-    if(W>=768){
-      var lnames=['INPUT','HIDDEN','HIDDEN','HIDDEN','OUTPUT'];
-      ctx.font='9px "JetBrains Mono",monospace';
-      ctx.textAlign='center';
-      LAYERS.forEach(function(cnt,li){
-        var ln=nodes.filter(function(n){return n.layer===li;});
-        if(!ln.length)return;
-        var x=ln[0].x, y=ln[ln.length-1].y+22;
-        ctx.fillStyle='rgba(242,240,235,0.14)';
-        ctx.fillText(lnames[li]||'',x,y);
-      });
-    }
-
-    /* HUD */
-    var hudMob=W<768;
-    if(hudMob){
-      ctx.textAlign='left';
-      ctx.font='9px "JetBrains Mono",monospace';
-      var hudY=H*0.47;
-      ctx.fillStyle='rgba(242,240,235,0.20)';
-      ctx.fillText('EPOCH  '+String(epoch).padStart(3,'0'),W*0.06,hudY);
-      ctx.fillStyle='rgba(200,244,0,0.50)';
-      ctx.fillText('LOSS  '+loss.toFixed(3),W*0.42,hudY);
-    } else {
-      var hx=W*0.95, hy=76;
-      ctx.textAlign='right';
-      var phLabel={idle:'STANDBY',forward:'FORWARD PASS ▸',backward:'◂ BACK PROP',update:'⬡ WEIGHT UPDATE'};
-      ctx.font='9px "JetBrains Mono",monospace';
-      ctx.fillStyle=phase==='backward'?'rgba(200,244,0,0.45)':'rgba(242,240,235,0.20)';
-      ctx.fillText(phLabel[phase],hx,hy);
-      ctx.font='10px "JetBrains Mono",monospace';
-      ctx.fillStyle='rgba(242,240,235,0.22)';
-      ctx.fillText('EPOCH',hx,hy+22);
-      ctx.font='bold 18px "JetBrains Mono",monospace';
-      ctx.fillStyle='rgba(242,240,235,0.48)';
-      ctx.fillText(String(epoch).padStart(3,'0'),hx,hy+40);
-      ctx.font='10px "JetBrains Mono",monospace';
-      ctx.fillStyle='rgba(200,244,0,0.38)';
-      ctx.fillText('LOSS',hx,hy+62);
-      ctx.font='bold 18px "JetBrains Mono",monospace';
-      ctx.fillStyle='rgba(200,244,0,0.62)';
-      ctx.fillText(loss.toFixed(4),hx,hy+80);
-    }
-  }
-
-  function init(){
-    resize();
-    window.addEventListener('resize',function(){
-      ctx.setTransform(1,0,0,1,0,0);
-      resize();
-    });
-    requestAnimationFrame(draw);
-    setTimeout(function(){ cvs.style.opacity='1'; }, 1600);
-  }
-
-  setTimeout(init,1500);
-})();
-</script>
-
-<script>
-/* ─── CHATBOT LOGIC ─────────────────────────────────────── */
-const CHAT_API_URL = 'https://rohit-portfolio-chat.yashie160.workers.dev';
-
-const chatButton = document.getElementById('chatButton');
-const chatWindow = document.getElementById('chatWindow');
-const chatClose = document.getElementById('chatClose');
-const chatInput = document.getElementById('chatInput');
-const chatSend = document.getElementById('chatSend');
-const chatMessages = document.getElementById('chatMessages');
-
-let conversationHistory = [];
-let isGenerating = false;
-
-// Custom cursor connection to specific chat elements
-document.querySelectorAll('#chatClose, #chatButton, #chatSend').forEach(el => {
-    el.addEventListener('mouseenter', () => document.body.classList.add('ch'));
-    el.addEventListener('mouseleave', () => document.body.classList.remove('ch'));
-});
-document.querySelectorAll('.chat-input-container input').forEach(el => {
-    el.addEventListener('mouseenter', () => document.body.classList.add('ct'));
-    el.addEventListener('mouseleave', () => document.body.classList.remove('ct'));
-});
-
-chatButton.addEventListener('click', () => {
-    chatWindow.classList.toggle('active');
-    if (chatWindow.classList.contains('active')) {
-        chatInput.focus();
-    }
-});
-
-chatClose.addEventListener('click', () => {
-    chatWindow.classList.remove('active');
-});
-
-function addMessage(content, isUser = false) {
-    const messageDiv = document.createElement('div');
-    messageDiv.className = isUser ? 'user-message' : 'bot-message';
-    const contentDiv = document.createElement('div');
-    contentDiv.className = 'message-content';
-    const urlRegex = /(https?:\/\/[^\s]+)/g;
-    const formatted = content.replace(urlRegex, (url) => {
-        return `<a href="${url}" target="_blank" rel="noopener noreferrer">${url}</a>`;
-    });
-    contentDiv.innerHTML = formatted;
-    messageDiv.appendChild(contentDiv);
-    chatMessages.appendChild(messageDiv);
-    chatMessages.scrollTo({ top: chatMessages.scrollHeight, behavior: 'smooth' });
-    return contentDiv;
-}
-
-function createStreamingMessage() {
-    const messageDiv = document.createElement('div');
-    messageDiv.className = 'bot-message';
-    const contentDiv = document.createElement('div');
-    contentDiv.className = 'message-content streaming';
-    messageDiv.appendChild(contentDiv);
-    chatMessages.appendChild(messageDiv);
-    chatMessages.scrollTop = chatMessages.scrollHeight;
-    return contentDiv;
-}
-
-function showTypingIndicator() {
-    const typingDiv = document.createElement('div');
-    typingDiv.className = 'bot-message';
-    typingDiv.id = 'typing';
-    const contentDiv = document.createElement('div');
-    contentDiv.className = 'message-content typing-indicator';
-    contentDiv.innerHTML = '<span></span><span></span><span></span>';
-    typingDiv.appendChild(contentDiv);
-    chatMessages.appendChild(typingDiv);
-    chatMessages.scrollTo({ top: chatMessages.scrollHeight, behavior: 'smooth' });
-}
-
-function removeTypingIndicator() {
-    const typing = document.getElementById('typing');
-    if (typing) typing.remove();
-}
-
-function setInputEnabled(enabled) {
-    chatInput.disabled = !enabled;
-    chatSend.disabled = !enabled;
-    chatSend.style.opacity = enabled ? '1' : '0.5';
-    if (enabled) chatInput.focus();
-}
-
-async function sendToLLM(userMessage) {
-    try {
-        const response = await fetch(CHAT_API_URL, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ messages: conversationHistory })
-        });
-        if (!response.ok) throw new Error('API Error');
-        const reader = response.body.getReader();
-        const decoder = new TextDecoder();
-        let assistantMessage = '';
-        const streamingContent = createStreamingMessage();
-        while (true) {
-            const { value, done } = await reader.read();
-            if (done) break;
-            const chunk = decoder.decode(value, { stream: true });
-            const lines = chunk.split('\n');
-            for (const line of lines) {
-                if (line.startsWith('data: ')) {
-                    const data = line.slice(6);
-                    if (data === '[DONE]') break;
-                    try {
-                        const parsed = JSON.parse(data);
-                        const token = parsed?.choices?.[0]?.delta?.content;
-                        if (token) {
-                            assistantMessage += token;
-                            const urlRegex = /(https?:\/\/[^\s]+)/g;
-                            const formatted = assistantMessage.replace(urlRegex, (url) => {
-                                return `<a href="${url}" target="_blank" rel="noopener noreferrer">${url}</a>`;
-                            });
-                            streamingContent.innerHTML = formatted;
-                            chatMessages.scrollTop = chatMessages.scrollHeight;
-                        }
-                    } catch (e) { console.error('Error parsing SSE data:', e, data); }
-                }
-            }
-        }
-        streamingContent.classList.remove('streaming');
-        conversationHistory.push({ role: 'assistant', content: assistantMessage });
-        return assistantMessage;          // return so caller can log it
-    } catch (error) {
-        console.error('Chat error:', error);
-        addMessage("Sorry, I'm having trouble connecting right now. Please try again later.");
-        return null;
-    }
-}
-
-// Fire-and-forget conversation logger → Cloudflare Worker /log → Google Sheets
-function logConversation(userMessage, vanyaReply) {
-    if (!vanyaReply) return;   // don't log failed / empty responses
-    const turnNumber = conversationHistory.filter(m => m.role === 'user').length;
-    // Truncate to avoid Google Sheets cell character limit
-    const reply = vanyaReply.length > 5000 ? vanyaReply.slice(0, 5000) + '…' : vanyaReply;
-    const payload = {
-        timestamp: new Date().toISOString(),
-        page: window.location.href,
-        turn: turnNumber,
-        userMessage,
-        user: userMessage,
-        botResponse: reply,         // ← exact field name the Google Apps Script reads
-        vanyaReply: reply,
-        response: reply,
-        botMessage: reply,
-        assistantMessage: reply,
-        message: reply
-    };
-    fetch(CHAT_API_URL + '/log', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(payload)
-    }).catch(err => console.warn('Logging failed (non-blocking):', err));
-}
-
-async function handleSend() {
-    const message = chatInput.value.trim();
-    if (!message || isGenerating) return;
-    isGenerating = true;
-    setInputEnabled(false);
-    chatInput.value = '';
-    conversationHistory.push({ role: 'user', content: message });
-    addMessage(message, true);
-    showTypingIndicator();
-    const reply = await sendToLLM(message);
-    removeTypingIndicator();
-    logConversation(message, reply);   // fire-and-forget, never blocks UI
-    isGenerating = false;
-    setInputEnabled(true);
-}
-
-chatSend.addEventListener('click', handleSend);
-chatInput.addEventListener('keypress', (e) => {
-    if (e.key === 'Enter') handleSend();
-});
-</script>
-
-<script>
-/* ─── VANYA AVATAR ROTATION (every 4 hours) ─────────────── */
-(function () {
-  const AVATARS = [
-    'vanya_avatar.png',
-    'vanya_avatar2.png',
-    'vanya_avatar3.png',
-    'vanya_avatar4.png',
-    'vanya_avatar5.png',
-    'vanya_avatar6.png',
-    'vanya_avatar7.png'
-  ];
-
-  /**
-   * Returns a deterministic index based on the current UTC time.
-   * The day is split into 6 four-hour windows (0-3, 4-7, 8-11, 12-15, 16-19, 20-23).
-   * With 7 avatars we cycle: window index mod 7.
-   */
-  function getAvatarForNow() {
-    var now = new Date();
-    var utcHour = now.getUTCHours();
-    var windowIndex = Math.floor(utcHour / 4); // 0..5 (six 4-hour windows per day)
-    // Include the UTC date so the index also shifts day to day, giving full rotation
-    var dayOffset = now.getUTCDate();
-    var idx = (windowIndex + dayOffset) % AVATARS.length;
-    return AVATARS[idx];
-  }
-
-  function applyAvatar() {
-    var src = getAvatarForNow();
-    var headerImg = document.getElementById('vanyaHeaderAvatar');
-    var buttonImg = document.getElementById('vanyaButtonAvatar');
-    if (headerImg) headerImg.src = src;
-    if (buttonImg) buttonImg.src = src;
-  }
-
-  // Apply immediately on load
-  applyAvatar();
-
-  // Schedule next switch at the start of the next 4-hour UTC window
-  function scheduleNext() {
-    var now = new Date();
-    var utcHour = now.getUTCHours();
-    var utcMin  = now.getUTCMinutes();
-    var utcSec  = now.getUTCSeconds();
-    var utcMs   = now.getUTCMilliseconds();
-    // Hours until the next 4-hour boundary
-    var hoursIntoWindow = utcHour % 4;
-    var msUntilNext = ((4 - hoursIntoWindow) * 3600 - utcMin * 60 - utcSec) * 1000 - utcMs;
-    if (msUntilNext <= 0) msUntilNext += 4 * 3600 * 1000;
-    setTimeout(function () {
-      applyAvatar();
-      // After the first boundary hit, repeat every 4 hours exactly
-      setInterval(applyAvatar, 4 * 60 * 60 * 1000);
-    }, msUntilNext);
-  }
-
-  scheduleNext();
-})();
-</script>
+    <form id="chatForm">
+      <input id="chatInput" aria-label="Message Vanya" placeholder="Ask about Rohit…" autocomplete="off" autofocus required>
+      <button id="chatSend" aria-label="Send message"><svg><use href="#down"/></svg></button>
+    </form>
+    <p class="notice">Chats are logged. Please avoid sharing sensitive details.</p>
+  </dialog>
 </body>
 </html>
-```
